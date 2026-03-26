@@ -1,0 +1,16 @@
+<body style="margin:0; background:#000; overflow:hidden; display:grid; place-items:center">
+    <canvas id="c"></canvas>
+    <script>
+        const v = document.getElementById("c"), x = v.getContext("2d");
+        let t = 0; v.width = v.height = 600;
+        function draw() {
+            x.fillStyle = 'rgba(0,0,0,0.05)'; x.fillRect(0, 0, 600, 600);
+            for (i = 0; i < 200; i++) {
+                let r = (Math.sin(t) * 100) + 200, a = i * Math.PI / 100 + t;
+                let px = 300 + Math.cos(a) * r * Math.sin(t + i / 10), py = 300 + Math.sin(a) * r * Math.cos(t + i / 10);
+                x.fillStyle = `hsl(${(i + t * 50) % 360},80%,60%)`; x.fillRect(px, py, 2, 2);
+            }
+            t += 0.02; requestAnimationFrame(draw);
+        } draw();
+    </script>
+</body>
